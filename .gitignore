@@ -1,0 +1,11 @@
+# Compiled Java bytecode
+bin/
+out/
+*.class
+
+# Runtime generated exports & backup files
+exports/
+backup_ticket_*.txt
+backup_ticket_*.dat
+*.log
+.DS_Store

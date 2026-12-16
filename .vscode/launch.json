@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run IRCTC Simulator (Interactive Console)",
+            "request": "launch",
+            "mainClass": "com.irctc.app.Main",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "Run Comprehensive Test Suite",
+            "request": "launch",
+            "mainClass": "com.irctc.test.SystemTestSuite",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

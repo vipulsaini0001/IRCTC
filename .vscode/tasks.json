@@ -1,0 +1,59 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile IRCTC Java Project",
+            "type": "shell",
+            "command": "javac -d out -sourcepath src src/com/irctc/app/Main.java src/com/irctc/test/SystemTestSuite.java",
+            "windows": {
+                "command": "if not exist out mkdir out && javac -d out -sourcepath src src\\com\\irctc\\app\\Main.java src\\com\\irctc\\test\\SystemTestSuite.java"
+            },
+            "linux": {
+                "command": "mkdir -p out && javac -d out -sourcepath src src/com/irctc/app/Main.java src/com/irctc/test/SystemTestSuite.java"
+            },
+            "osx": {
+                "command": "mkdir -p out && javac -d out -sourcepath src src/com/irctc/app/Main.java src/com/irctc/test/SystemTestSuite.java"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$javac"
+            ]
+        },
+        {
+            "label": "Run IRCTC Simulator (Main)",
+            "type": "shell",
+            "command": "java -cp out:lib/* com.irctc.app.Main",
+            "windows": {
+                "command": "java -cp out;lib/* com.irctc.app.Main"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Compile IRCTC Java Project",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run SystemTestSuite",
+            "type": "shell",
+            "command": "java -cp out:lib/* com.irctc.test.SystemTestSuite",
+            "windows": {
+                "command": "java -cp out;lib/* com.irctc.test.SystemTestSuite"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Compile IRCTC Java Project",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar"
+    ],
+    "problems.decorations.enabled": false,
+    "java.compile.nullAnalysis.mode": "disabled",
+    "java.errors.incompleteClasspath.severity": "ignore",
+    "sonarlint.rules": {
+        "java:S106": {
+            "level": "off"
+        },
+        "java:S7467": {
+            "level": "off"
+        },
+        "java:S107": {
+            "level": "off"
+        },
+        "java:S1192": {
+            "level": "off"
+        }
+    }
+}
